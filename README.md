@@ -71,4 +71,11 @@ Phishers are devious and this blacklist is brittle and short. But it is a start.
 
 ## Contribute
 
-Please send pull requests to https://github.com/flurdy/bad_usernames/pulls. Especially for other languages.
+Found a missing or incorrectly listed username? [Send a pull request](https://github.com/flurdy/bad_usernames/pulls) with a focused data correction. Contributions in other languages are especially welcome.
+
+- **Add or remove terms:** edit the `usernames` array in the relevant `bad_usernames.<language>.json` file, such as `bad_usernames.en.json`. Use lowercase terms and avoid duplicates. For removals, explain why the existing entry is inappropriate or causes false positives.
+- **Add a language:** create `bad_usernames.<language>.json` using an existing language file as a template, keeping the `{"usernames": ["term"]}` structure. Include the language and context for the terms in your PR.
+- **Validate JSON:** keep each edited file valid JSON. For example, run `python3 -m json.tool bad_usernames.en.json` for an English data change.
+- **Keep PRs focused:** explain the reason for the additions or removals, with a source or language/context notes where useful. Separate unrelated formatting changes from data corrections.
+
+This dataset is consumed by the [Bad Usernames API](https://github.com/flurdy/bad_usernames_api), available at [badusernames.flurdy.io](https://badusernames.flurdy.io). Data corrections improve the public service when its dataset snapshot is next refreshed; merging a PR does not immediately update the hosted API.
